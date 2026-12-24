@@ -32,8 +32,10 @@ class ImportsChecker:
         lines = raw_imports_data.strip().split('\n')
         forbidden_imports = collections.defaultdict(list)
         for line in lines:
-            import_from, raw_forbidden_imports = line.split(': ')
-            importable, comment = raw_forbidden_imports.split(', ')
+            if not line.strip():
+                continue
+            import_from, raw_forbidden_imports = line.split(': ', 1)
+            importable, comment = raw_forbidden_imports.split(', ', 1)
             forbidden_imports[import_from.strip()].append(
                 (importable, comment),
             )
